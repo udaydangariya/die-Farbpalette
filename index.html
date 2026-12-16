@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brush plotter studio</title>
+<meta name="claude:search" content="An interactive 3D model of a home-built acrylic brush painting plotter, an aluminium gantry machine that drags a paintbrush through paint dots on canvas. Rotate the model, click any part to see what it does and whether it is already owned or still to buy, switch between a 30×40 cm starter and a 60×80 cm studio size, and watch an animated painting run. Includes a shopping list with prices and shop links, dimensioned technical drawings of brass parts for the brush head and wheels, and the step-by-step painting process.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#121212,#f1f0ec);--mute:light-dark(#5c5c58,#a8a7a1);--plane:light-dark(#e9e8e4,#202020);--line:light-dark(#d8d8d4,#2f2f2f);--pink:#ff2f7a;--orange:#ff8a1f;--own:light-dark(#137a3e,#4fd38a);--ownbg:light-dark(#e3f4ea,#16301f);--buy:light-dark(#c4145a,#ff6fa3);--buybg:light-dark(#ffe4ee,#3a1525);--sup:light-dark(#9a5a00,#ffb54d);--supbg:light-dark(#fff1dc,#33260f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.chip{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.own{background:var(--ownbg);color:var(--own)}.buy{background:var(--buybg);color:var(--buy)}.sup{background:var(--supbg);color:var(--sup)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 18px}
+header h1{font-size:clamp(32px,5vw,50px);letter-spacing:-.02em}
+header h1 b{color:var(--pink);font-weight:600}
+header p{color:var(--mute);margin:10px 0 0;max-width:68ch}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.kpis div{display:flex;flex-direction:column}
+.kpis span{font-size:13px;color:var(--mute)}
+.kpis strong{font-size:30px;font-weight:600;line-height:1.1}
+.kpis .k-buy strong{color:var(--buy)}
+</style>
+<header class="wrap">
+  <h1>Your brush plotter studio. <b>You own the brain. Now build the body.</b></h1>
+  <p>A 2-axis gantry that drags a flat brush through acrylic paint dots, the same method behind Florian Markus's striped paintings. Rotate the model, click any part, and switch the size.</p>
+  <div class="kpis">
+    <div class="k-buy"><span>Machine parts to buy</span><strong id="kBuy"></strong></div>
+    <div><span>Art supplies (first batch)</span><strong id="kSup"></strong></div>
+    <div><span>Already in your kit</span><strong id="kOwn"></strong></div>
+    <div><span>Canvas size</span><strong id="kSize"></strong></div>
+  </div>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;background:var(--plane);border-radius:16px;overflow:hidden;height:min(66vh,620px);min-height:380px;touch-action:none;cursor:grab}
+.view canvas{display:block;width:100%;height:100%}
+.phase{position:absolute;left:14px;top:14px;background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;max-width:calc(100% - 28px)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;transform:translate(-50%,-140%);display:none;white-space:nowrap}
+.hint{position:absolute;right:14px;bottom:12px;font-size:13px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.bar .grp{display:flex;gap:6px;flex-wrap:wrap}
+.bar .sep{width:1px;height:28px;background:var(--line);margin:0 4px}
+aside{background:var(--plane);border-radius:16px;padding:20px}
+aside h2{font-size:24px;margin:8px 0 6px}
+aside .price{font-size:15px;font-weight:600;margin:6px 0 10px}
+aside p{margin:0 0 10px;font-size:15px}
+aside .t{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+aside .src{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:14px}
+aside .src a{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;min-height:44px;align-items:center}
+aside .src a:hover{outline:2px solid var(--pink)}
+aside .src em{font-style:normal;font-weight:600;white-space:nowrap}
+</style>
+<section class="wrap stage">
+  <div>
+    <div class="view" id="view">
+      <div class="phase" id="phase">Loading the 3D model…</div>
+      <div class="tip" id="tip"></div>
+      <div class="hint">Drag to rotate · scroll to zoom · click a part</div>
+    </div>
+    <div class="bar">
+      <div class="grp" role="group" aria-label="Canvas size">
+        <button id="szS" aria-pressed="false">Starter 30×40 cm</button>
+        <button id="szP" aria-pressed="true">Studio 60×80 cm</button>
+      </div>
+      <span class="sep"></span>
+      <div class="grp" role="group" aria-label="Camera">
+        <button data-v="3d" aria-pressed="true">3D</button>
+        <button data-v="top" aria-pressed="false">Top</button>
+        <button data-v="front" aria-pressed="false">Front</button>
+        <button data-v="brush" aria-pressed="false">Follow brush</button>
+      </div>
+      <span class="sep"></span>
+      <button id="play" aria-pressed="false">Pause painting</button>
+      <button id="stat" aria-pressed="true">Colour by own / buy</button>
+    </div>
+  </div>
+  <aside id="info" aria-live="polite"></aside>
+</section>
+
+<style>
+.parts{padding:36px 0 10px}
+.parts h2,.how h2,.notes h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.parts>p,.how>p{color:var(--mute);margin:0 0 16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.cols h3{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.row:hover{background:var(--plane)}
+.row.sel{border-color:var(--pink);background:var(--plane)}
+.row b{font-weight:600}
+.row small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.row em{font-style:normal;font-weight:600;text-align:right}
+.est{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<section class="wrap parts">
+  <h2>Shopping list</h2>
+  <p>Click a row to find the part in the model. Prices are rough AliExpress estimates for December 2026, so check them before you order.</p>
+  <div class="cols">
+    <div><h3><span>To buy for the machine</span><span class="chip buy" id="tBuy"></span></h3><div id="lBuy"></div></div>
+    <div><h3><span>Art supplies</span><span class="chip sup" id="tSup"></span></h3><div id="lSup"></div></div>
+    <div><h3><span>You already own</span><span class="chip own">€0</span></h3><div id="lOwn"></div></div>
+  </div>
+</section>
+
+<style>
+.brass{padding:36px 0 10px}
+.brass h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.brass>p{color:var(--mute);margin:0 0 16px;max-width:78ch}
+.bps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.bp{margin:0;background:#fff;color:#111;border-radius:14px;padding:16px;border:1px solid var(--line)}
+.bp figcaption{display:flex;justify-content:space-between;gap:8px;font-size:16px;margin-bottom:8px}
+.bp figcaption span{font-weight:600;color:#b8860b}
+.bp p{margin:8px 0 0;font-size:14px;color:#444}
+.dwg{width:100%;height:auto;display:block}
+.dwg .o{fill:none;stroke:currentColor;stroke-width:1.4}.dwg .h{stroke-dasharray:4 3;stroke-width:1}
+.dwg .c{stroke:#c33;stroke-width:.8;stroke-dasharray:10 3 2 3;fill:none}.dwg .d{stroke:#555;stroke-width:.8;fill:none}
+.dwg .a{marker-start:url(#ar);marker-end:url(#ar)}.dwg text{font:11px "Hanken Grotesk",sans-serif;fill:currentColor}.dwg .v{font-weight:700;font-size:12px}.dwg .n{fill:#555}
+.gen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 24px;margin:0 0 18px;font-size:15px}
+.gen div{border-top:2px solid #b8860b;padding-top:8px}
+</style>
+<section class="wrap brass" id="brass">
+  <h2>Brass parts for your factory</h2>
+  <p>Six parts to make in brass: the brush head and the small hardware around the wheels and belts. All dimensions in mm. The same drawings are in the PDF drawing pack for the factory.</p>
+  <div class="gen">
+    <div><b>Material</b><br>CW614N (CuZn39Pb3) free-cutting brass, no plating</div>
+    <div><b>Tolerance</b><br>ISO 2768-m unless stated on the drawing</div>
+    <div><b>Buy, don't make</b><br>2× Ø6 h6 steel rods 65 mm, 2 springs (ID 6.5, 30 mm free), M5 T-nuts, screws</div>
+    <div><b>Assembly</b><br>Holders 43 mm apart (inner faces): 16 carrier + 15 travel + 12 spring</div>
+  </div>
+  <div class="bps"><figure class="bp"><figcaption><b>BP-01 · Guide rod holder</b><span>Qty 2</span></figcaption><svg class="dwg" viewBox="12.2 -16 542.2 313" role="img" aria-label="Guide rod holder drawing"><defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="currentColor"/></marker></defs><text class="v" x="172" y="10" text-anchor="middle">TOP VIEW</text><rect class="o" x="60" y="40" width="224" height="48"/><circle class="o" cx="100" cy="68" r="12"/><line class="c" x1="84" y1="68" x2="116" y2="68"/><line class="c" x1="100" y1="52" x2="100" y2="84"/><circle class="o" cx="244" cy="68" r="12"/><line class="c" x1="228" y1="68" x2="260" y2="68"/><line class="c" x1="244" y1="52" x2="244" y2="84"/><line class="o h" x1="121.6" y1="40" x2="121.6" y2="88"/><line class="o h" x1="142.4" y1="40" x2="142.4" y2="88"/><line class="c" x1="132" y1="32" x2="132" y2="96"/><line class="o h" x1="201.6" y1="40" x2="201.6" y2="88"/><line class="o h" x1="222.4" y1="40" x2="222.4" y2="88"/><line class="c" x1="212" y1="32" x2="212" y2="96"/><line class="o h" x1="60" y1="63" x2="88" y2="63"/><line class="o h" x1="60" y1="73" x2="88" y2="73"/><line class="o h" x1="284" y1="63" x2="256" y2="63"/><line class="o h" x1="284" y1="73" x2="256" y2="73"/><line class="d" x1="60" y1="40" x2="60" y2="25"/><line class="d" x1="284" y1="40" x2="284" y2="25"/><line class="d a" x1="60" y1="28" x2="284" y2="28"/><text class="t" x="172" y="24" text-anchor="middle">56</text><line class="d" x1="100" y1="88" x2="100" y2="113"/><line class="d" x1="244" y1="88" x2="244" y2="113"/><line class="d a" x1="100" y1="110" x2="244" y2="110"/><text class="t" x="172" y="106" text-anchor="middle">36 ±0.02</text><line class="d" x1="132" y1="88" x2="132" y2="137"/><line class="d" x1="212" y1="88" x2="212" y2="137"/><line class="d a" x1="132" y1="134" x2="212" y2="134"/><text class="t" x="172" y="130" text-anchor="middle">20</text><line class="d" x1="60" y1="40" x2="43" y2="40"/><line class="d" x1="60" y1="88" x2="43" y2="88"/><line class="d a" x1="46" y1="40" x2="46" y2="88"/><text class="t" x="41" y="68" text-anchor="end">12</text><line class="d" x1="284" y1="40" x2="301" y2="40"/><line class="d" x1="284" y1="68" x2="301" y2="68"/><line class="d a" x1="298" y1="40" x2="298" y2="68"/><text class="t" x="303" y="58" text-anchor="start">7 (back face → rod axis)</text><line class="d" x1="252" y1="60" x2="304" y2="20"/><text class="t" x="308" y="24" text-anchor="start">2× Ø6 H7 through (rods)</text><line class="d" x1="278" y1="68" x2="304" y2="118"/><text class="t" x="308" y="122" text-anchor="start">2× M3 set screw, 7 deep from ends</text><text class="v" x="172" y="182" text-anchor="middle">FRONT VIEW (from plate side)</text><rect class="o" x="60" y="208" width="224" height="40"/><circle class="o" cx="132" cy="228" r="10.4"/><line class="c" x1="118" y1="228" x2="146" y2="228"/><line class="c" x1="132" y1="214" x2="132" y2="242"/><circle class="o" cx="212" cy="228" r="10.4"/><line class="c" x1="198" y1="228" x2="226" y2="228"/><line class="c" x1="212" y1="214" x2="212" y2="242"/><line class="o h" x1="88" y1="208" x2="88" y2="248"/><line class="o h" x1="112" y1="208" x2="112" y2="248"/><line class="o h" x1="232" y1="208" x2="232" y2="248"/><line class="o h" x1="256" y1="208" x2="256" y2="248"/><line class="d" x1="60" y1="208" x2="43" y2="208"/><line class="d" x1="60" y1="248" x2="43" y2="248"/><line class="d a" x1="46" y1="208" x2="46" y2="248"/><text class="t" x="41" y="232" text-anchor="end">10</text><line class="d" x1="284" y1="208" x2="301" y2="208"/><line class="d" x1="284" y1="228" x2="301" y2="228"/><line class="d a" x1="298" y1="208" x2="298" y2="228"/><text class="t" x="303" y="222" text-anchor="start">5</text><line class="d" x1="218" y1="236" x2="304" y2="274"/><text class="t" x="308" y="278" text-anchor="start">2× Ø5.2 through (M5 to gantry plate)</text></svg><p>Top and bottom of the brush head. Rods held by M3 set screws.</p></figure><figure class="bp"><figcaption><b>BP-02 · Brush carrier</b><span>Qty 1</span></figcaption><svg class="dwg" viewBox="-341.2 -16 959.6 374" role="img" aria-label="Brush carrier drawing"><defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="currentColor"/></marker></defs><text class="v" x="172" y="10" text-anchor="middle">TOP VIEW</text><rect class="o" x="60" y="40" width="224" height="80"/><circle class="o" cx="100" cy="68" r="12.06"/><line class="c" x1="84" y1="68" x2="116" y2="68"/><line class="c" x1="100" y1="52" x2="100" y2="84"/><circle class="o" cx="244" cy="68" r="12.06"/><line class="c" x1="228" y1="68" x2="260" y2="68"/><line class="c" x1="244" y1="52" x2="244" y2="84"/><circle class="o" cx="172" cy="68" r="20"/><line class="c" x1="146" y1="68" x2="198" y2="68"/><line class="c" x1="172" y1="42" x2="172" y2="94"/><rect class="o" x="170" y="88" width="4" height="32"/><line class="o h" x1="60" y1="95" x2="170" y2="95"/><line class="o h" x1="60" y1="113" x2="170" y2="113"/><line class="o h" x1="60" y1="88" x2="76" y2="88"/><line class="o h" x1="60" y1="120" x2="76" y2="120"/><line class="o h" x1="76" y1="88" x2="76" y2="120"/><line class="o h" x1="174" y1="96" x2="220" y2="96"/><line class="o h" x1="174" y1="112" x2="220" y2="112"/><circle class="o" cx="268" cy="80" r="5"/><line class="c" x1="258" y1="80" x2="278" y2="80"/><line class="c" x1="268" y1="70" x2="268" y2="90"/><line class="d" x1="60" y1="40" x2="60" y2="25"/><line class="d" x1="284" y1="40" x2="284" y2="25"/><line class="d a" x1="60" y1="28" x2="284" y2="28"/><text class="t" x="172" y="24" text-anchor="middle">56</text><line class="d" x1="100" y1="120" x2="100" y2="145"/><line class="d" x1="244" y1="120" x2="244" y2="145"/><line class="d a" x1="100" y1="142" x2="244" y2="142"/><text class="t" x="172" y="138" text-anchor="middle">36 ±0.02</text><line class="d" x1="172" y1="120" x2="172" y2="169"/><line class="d" x1="268" y1="120" x2="268" y2="169"/><line class="d a" x1="172" y1="166" x2="268" y2="166"/><text class="t" x="220" y="162" text-anchor="middle">24</text><line class="d" x1="60" y1="40" x2="43" y2="40"/><line class="d" x1="60" y1="120" x2="43" y2="120"/><line class="d a" x1="46" y1="40" x2="46" y2="120"/><text class="t" x="41" y="84" text-anchor="end">20</text><line class="d" x1="284" y1="40" x2="301" y2="40"/><line class="d" x1="284" y1="68" x2="301" y2="68"/><line class="d a" x1="298" y1="40" x2="298" y2="68"/><text class="t" x="303" y="58" text-anchor="start">7</text><line class="d" x1="284" y1="40" x2="351" y2="40"/><line class="d" x1="284" y1="104" x2="351" y2="104"/><line class="d a" x1="348" y1="40" x2="348" y2="104"/><text class="t" x="353" y="76" text-anchor="start">16 (clamp screw)</text><line class="d" x1="188" y1="52" x2="304" y2="10"/><text class="t" x="308" y="14" text-anchor="start">Ø10 H8 through (brush bore)</text><line class="d" x1="254" y1="76" x2="304" y2="184"/><text class="t" x="308" y="188" text-anchor="start">2× Ø6.03 +0.01 through, honed (slides on rods)</text><line class="d" x1="176" y1="112" x2="50" y2="190"/><text class="t" x="46" y="194" text-anchor="end">Slit 1 wide, full height</text><line class="d" x1="68" y1="104" x2="50" y2="212"/><text class="t" x="46" y="216" text-anchor="end">M4 clamp: Ø4.5 + c'bore Ø8×4 left, M4 tapped 12 deep right</text><line class="d" x1="272" y1="76" x2="304" y2="206"/><text class="t" x="308" y="210" text-anchor="start">M3 × 6 deep, top face (servo lift screw)</text><text class="v" x="172" y="244" text-anchor="middle">FRONT VIEW</text><rect class="o" x="60" y="270" width="224" height="64"/><line class="o h" x1="87.94" y1="270" x2="87.94" y2="334"/><line class="o h" x1="112.06" y1="270" x2="112.06" y2="334"/><line class="c" x1="100" y1="262" x2="100" y2="342"/><line class="o h" x1="152" y1="270" x2="152" y2="334"/><line class="o h" x1="192" y1="270" x2="192" y2="334"/><line class="c" x1="172" y1="262" x2="172" y2="342"/><line class="o h" x1="231.94" y1="270" x2="231.94" y2="334"/><line class="o h" x1="256.06" y1="270" x2="256.06" y2="334"/><line class="c" x1="244" y1="262" x2="244" y2="342"/><line class="c" x1="60" y1="302" x2="220" y2="302"/><line class="d" x1="60" y1="270" x2="43" y2="270"/><line class="d" x1="60" y1="334" x2="43" y2="334"/><line class="d a" x1="46" y1="270" x2="46" y2="334"/><text class="t" x="41" y="306" text-anchor="end">16</text><line class="d" x1="284" y1="270" x2="301" y2="270"/><line class="d" x1="284" y1="302" x2="301" y2="302"/><line class="d a" x1="298" y1="270" x2="298" y2="302"/><text class="t" x="303" y="290" text-anchor="start">8 (clamp screw)</text></svg><p>Slides on the two Ø6 rods. Bores must slide freely with no play.</p></figure><figure class="bp"><figcaption><b>BP-03 · Wheel spacer</b><span>Qty 8</span></figcaption><svg class="dwg" viewBox="14 -54 336.8 225" role="img" aria-label="Wheel spacer drawing"><defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="currentColor"/></marker></defs><text class="v" x="70" y="-28" text-anchor="middle">END VIEW</text><circle class="o" cx="70" cy="50" r="40"/><circle class="o" cx="70" cy="50" r="20.8"/><line class="c" x1="42" y1="50" x2="98" y2="50"/><line class="c" x1="70" y1="22" x2="70" y2="78"/><line class="d" x1="88.8" y1="31.2" x2="126" y2="-6"/><text class="t" x="130" y="-2" text-anchor="start">Ø5.2 bore</text><line class="d" x1="108" y1="74" x2="126" y2="110"/><text class="t" x="130" y="114" text-anchor="start">Ø10 −0.1</text><text class="v" x="274" y="-28" text-anchor="middle">SIDE VIEW</text><rect class="o" x="250" y="10" width="48" height="80"/><line class="o h" x1="250" y1="29.2" x2="298" y2="29.2"/><line class="o h" x1="250" y1="70.8" x2="298" y2="70.8"/><line class="c" x1="242" y1="50" x2="306" y2="50"/><line class="d" x1="250" y1="90" x2="250" y2="113"/><line class="d" x1="298" y1="90" x2="298" y2="113"/><line class="d a" x1="250" y1="110" x2="298" y2="110"/><text class="t" x="274" y="124" text-anchor="middle">6.00 ±0.05</text><text class="n" x="274" y="152" text-anchor="middle">Break edges 0.3×45°</text></svg><p>Between gantry plate and V-wheel (fixed side).</p></figure><figure class="bp"><figcaption><b>BP-04 · Eccentric spacer</b><span>Qty 8</span></figcaption><svg class="dwg" viewBox="-141.2 -32 831.6 205.96" role="img" aria-label="Eccentric spacer drawing"><defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="currentColor"/></marker></defs><text class="v" x="70" y="-6" text-anchor="middle">END VIEW</text><polygon class="o" points="106.95,56 88.48,88 51.52,88 33.05,56 51.52,24 88.48,24"/><circle class="o h" cx="70" cy="56" r="28.4"/><circle class="o" cx="76.4" cy="56" r="20.4"/><line class="c" x1="40" y1="56" x2="100" y2="56"/><line class="c" x1="70" y1="26" x2="70" y2="86"/><line class="c" x1="76.4" y1="38" x2="76.4" y2="74"/><line class="d" x1="76.4" y1="60" x2="90" y2="122.96"/><text class="t" x="86" y="126.96" text-anchor="end">Bore offset 0.80 from spigot axis</text><line class="d" x1="51.52" y1="24" x2="16.04" y2="24"/><line class="d" x1="51.52" y1="88" x2="16.04" y2="88"/><line class="d a" x1="19.04" y1="24" x2="19.04" y2="88"/><text class="t" x="14.04" y="60" text-anchor="end">8 A/F hex</text><line class="d" x1="94.8" y1="46" x2="130" y2="-2"/><text class="t" x="134" y="2" text-anchor="start">Ø5.1 bore</text><text class="n" x="70" y="154.96" text-anchor="middle">Dashed circle: Ø7.10 spigot on far side</text><text class="v" x="344" y="-6" text-anchor="middle">SIDE VIEW</text><rect class="o" x="310" y="24" width="48" height="64"/><rect class="o" x="358" y="27.6" width="20" height="56.8"/><line class="c" x1="302" y1="56" x2="386" y2="56"/><line class="d" x1="310" y1="92.96" x2="310" y2="115.96"/><line class="d" x1="358" y1="92.96" x2="358" y2="115.96"/><line class="d a" x1="310" y1="112.96" x2="358" y2="112.96"/><text class="t" x="334" y="126.96" text-anchor="middle">6.00 ±0.05</text><line class="d" x1="358" y1="84.4" x2="358" y2="153.96"/><line class="d" x1="378" y1="84.4" x2="378" y2="153.96"/><line class="d a" x1="358" y1="150.96" x2="378" y2="150.96"/><text class="t" x="368" y="146.96" text-anchor="middle">2.5</text><line class="d" x1="376" y1="29.6" x2="408" y2="16"/><text class="t" x="412" y="20" text-anchor="start">Ø7.10 −0.02 spigot (fits 7.12 plate hole)</text></svg><p>Adjusts V-wheel preload. Check offset against one bought OpenBuilds-type sample before batch.</p></figure><figure class="bp"><figcaption><b>BP-05 · Brush reducer sleeve</b><span>Qty 6</span></figcaption><svg class="dwg" viewBox="14 -54 419.2 217" role="img" aria-label="Brush reducer sleeve drawing"><defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="currentColor"/></marker></defs><text class="v" x="70" y="-28" text-anchor="middle">END VIEW</text><circle class="o" cx="70" cy="50" r="40"/><circle class="o h" cx="70" cy="50" r="24"/><rect class="o" x="66.8" y="10" width="6.4" height="16"/><line class="c" x1="42" y1="50" x2="98" y2="50"/><line class="c" x1="70" y1="22" x2="70" y2="78"/><line class="d" x1="108" y1="74" x2="100" y2="116"/><text class="t" x="104" y="120" text-anchor="start">Ø10 g6</text><line class="d" x1="92" y1="42" x2="100" y2="-12"/><text class="t" x="104" y="-8" text-anchor="start">ID Ø6 / Ø7 / Ø8 +0.1</text><text class="v" x="334" y="-28" text-anchor="middle">SIDE VIEW</text><rect class="o" x="270" y="10" width="128" height="80"/><line class="o h" x1="270" y1="26" x2="398" y2="26"/><line class="o h" x1="270" y1="74" x2="398" y2="74"/><line class="c" x1="262" y1="50" x2="406" y2="50"/><line class="d" x1="270" y1="90" x2="270" y2="113"/><line class="d" x1="398" y1="90" x2="398" y2="113"/><line class="d a" x1="270" y1="110" x2="398" y2="110"/><text class="t" x="334" y="106" text-anchor="middle">16</text><text class="n" x="334" y="144" text-anchor="middle">Slit 0.8 wide, full length</text></svg><p>2 each with ID Ø6, Ø7, Ø8. Holds thin brush handles in the Ø10 carrier bore.</p></figure><figure class="bp"><figcaption><b>BP-06 · Belt clamp</b><span>Qty 6</span></figcaption><svg class="dwg" viewBox="12.2 -16 574.2 321" role="img" aria-label="Belt clamp drawing"><defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="currentColor"/></marker></defs><text class="v" x="156" y="10" text-anchor="middle">TOP VIEW</text><rect class="o" x="60" y="40" width="192" height="96"/><circle class="o" cx="92" cy="88" r="13.6"/><line class="c" x1="80" y1="88" x2="104" y2="88"/><line class="c" x1="92" y1="76" x2="92" y2="100"/><circle class="o" cx="220" cy="88" r="13.6"/><line class="c" x1="208" y1="88" x2="232" y2="88"/><line class="c" x1="220" y1="76" x2="220" y2="100"/><line class="o h" x1="131.2" y1="40" x2="131.2" y2="136"/><line class="o h" x1="180.8" y1="40" x2="180.8" y2="136"/><line class="d" x1="60" y1="40" x2="60" y2="25"/><line class="d" x1="252" y1="40" x2="252" y2="25"/><line class="d a" x1="60" y1="28" x2="252" y2="28"/><text class="t" x="156" y="24" text-anchor="middle">24</text><line class="d" x1="92" y1="136" x2="92" y2="161"/><line class="d" x1="220" y1="136" x2="220" y2="161"/><line class="d a" x1="92" y1="158" x2="220" y2="158"/><text class="t" x="156" y="154" text-anchor="middle">16</text><line class="d" x1="60" y1="40" x2="43" y2="40"/><line class="d" x1="60" y1="136" x2="43" y2="136"/><line class="d a" x1="46" y1="40" x2="46" y2="136"/><text class="t" x="41" y="92" text-anchor="end">12</text><line class="d" x1="226" y1="82" x2="272" y2="24"/><text class="t" x="276" y="28" text-anchor="start">2× Ø3.4 through</text><text class="v" x="156" y="202" text-anchor="middle">FRONT VIEW</text><polygon class="o" points="60,226 252,226 252,258 180.8,258 180.8,250 131.2,250 131.2,258 60,258"/><line class="d" x1="60" y1="226" x2="43" y2="226"/><line class="d" x1="60" y1="258" x2="43" y2="258"/><line class="d a" x1="46" y1="226" x2="46" y2="258"/><text class="t" x="41" y="246" text-anchor="end">4</text><line class="d" x1="156" y1="256" x2="272" y2="282"/><text class="t" x="276" y="286" text-anchor="start">Groove 6.2 wide × 1 deep, underside (GT2 belt)</text></svg><p>Clamps GT2 belt ends to the plates (2 per axis).</p></figure></div>
+</section>
+
+<style>
+.how{padding:36px 0 10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:4px solid var(--ink)}
+.steps div{padding:14px 16px 16px 0;border-right:1px solid var(--line)}
+.steps div:last-child{border-right:0}
+.steps b{display:block;font-size:17px;margin-bottom:4px}
+.steps span{color:var(--mute);font-size:15px}
+.steps div.on b{color:var(--pink)}
+</style>
+<section class="wrap how">
+  <h2>How one painting gets made</h2>
+  <p>The model runs these steps in a loop. The highlighted step is the one playing now.</p>
+  <div class="steps" id="steps"></div>
+</section>
+
+<style>
+.notes{padding:36px 0 56px}
+.notes ul{margin:8px 0 0;padding-left:20px;max-width:78ch}
+.notes li{margin:6px 0}
+footer{background:var(--ink);color:var(--bg);padding:22px 0;font-size:14px}
+</style>
+<section class="wrap notes">
+  <h2>Before you order</h2>
+  <ul>
+    <li><b>Cheapest route – a used 3D printer as donor:</b> an old Creality Ender 3 on Kleinanzeigen (about €45–70) contains NEMA17 motors, V-slot rails, gantry plates with wheels, GT2 belts, pulleys and a power supply. That covers most of the pink parts. Add the CNC shield, an MG90S servo and longer rails for 60×80 cm.</li>
+    <li><b>Brass from your factory:</b> the brush head (holders, carrier, reducer sleeves), wheel spacers, eccentric spacers and belt clamps are drawn below with full dimensions. Keep the rods steel and buy the T-nuts.</li>
+    <li><b>Budget:</b> €50 covers the electronics and motors. The aluminium frame is what pushes the starter to about €85 and the studio size to about €140.</li>
+    <li><b>Start small:</b> build the 30×40 cm starter first. The motors, shield, servo and brush head carry over when you scale up to 60×80 cm; you only swap the rails and belts.</li>
+    <li><b>Servo:</b> the SG90 from your Elegoo kit works for testing. For steady brush pressure, a metal-gear MG90S (about €3) holds up better.</li>
+    <li><b>Firmware and software:</b> GRBL-servo on the Uno, Inkscape to draw the paths, Universal G-code Sender to run them. You already know this chain from the pen plotter plan.</li>
+    <li><b>Make your own style:</b> the method is free to use, but invent your own shapes and colours. Don't copy his paintings.</li>
+  </ul>
+</section>
+<footer><div class="wrap">Model scale: 1 unit = 1 cm. Parts are simplified shapes, not a cutting plan.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const PARTS=[
+ {id:'uno',g:'own',n:'Arduino Uno R3',q:'1',p:[0,0],d:'The brain. It runs GRBL firmware and turns G-code into motor steps.',t:'From your Elegoo starter kit. Nothing to buy.'},
+ {id:'servo',g:'own',n:'SG90 servo',q:'1',p:[0,0],d:'Raises and lowers the brush. Down means paint, up means travel.',t:'From your Elegoo kit. Upgrade to a metal-gear MG90S (about €3) for steadier pressure.'},
+ {id:'wires',g:'own',n:'Jumper wires',q:'set',p:[0,0],d:'Connect the servo and the end switches to the CNC shield.',t:'From your Elegoo kit.'},
+ {id:'meter',g:'own',n:'AstroAI multimeter',q:'1',p:[0,0],d:'Sets the current limit (Vref) on each stepper driver so the motors don’t overheat.',t:'Already bought. Measure between the driver’s pot and GND.'},
+ {id:'solder',g:'own',n:'Soldering station',q:'1',p:[0,0],d:'Extends the motor cables and joins the power leads cleanly.',t:'Already bought. Use heat-shrink on every joint.'},
+ {id:'shield',g:'buy',n:'CNC Shield V3 + 4× A4988 drivers',q:'1 kit',p:[7,7],d:'Plugs on top of the Uno and drives the stepper motors. The fourth slot can clone the Y axis for two-motor gantries.',t:'Plug the drivers in the right way round. TMC2209 drivers (about €10 more) make it nearly silent.'},
+ {id:'motors',g:'buy',n:'NEMA17 stepper motors',q:['2','3'],p:[14,21],d:'Move the gantry front to back (Y) and the brush head left to right (X).',t:'Studio size uses two Y motors, one on each rail, so the long gantry doesn’t twist.'},
+ {id:'psu',g:'buy',n:'12 V power supply',q:['3 A','5 A'],p:[8,12],d:'Powers the motors through the shield. The Uno itself runs from USB.',t:'Get one with a closed metal case and a mains cable, not loose screw terminals.'},
+ {id:'rails',g:'buy',n:'V-slot aluminium extrusion',q:['3× 2020','3× 2040'],p:[18,40],d:'The frame: two side rails and the gantry beam the brush head rides on.',t:'Ask the seller to cut them to length. Side rails = base depth, beam = base width.'},
+ {id:'plates',g:'buy',n:'Gantry plates + V-wheels',q:'3 sets',p:[12,18],d:'Roll along the extrusions so the gantry and the head move smoothly with no wobble.',t:'Use eccentric spacers on one side of each plate to remove play.'},
+ {id:'belt',g:'buy',n:'GT2 belt, pulleys, idlers',q:['3 m','6 m'],p:[6,10],d:'Turn motor rotation into straight movement. 20-tooth pulleys give 80 steps/mm.',t:'Tension the belt so it twangs gently, like a low guitar string.'},
+ {id:'zhead',g:'buy',n:'Brush head (Z-lift)',q:'1',p:[8,8],d:'Two short guide rods, a spring and a clamp that holds the brush with even pressure as the servo lowers it.',t:'The spring matters most: it lets the brush follow small bumps in the canvas.'},
+ {id:'hw',g:'buy',n:'T-nuts, screws, corner brackets',q:'set',p:[6,10],d:'Hold the frame together and fix it to the base board.',t:'M5 T-nuts for V-slot. Buy a mixed box.'},
+ {id:'base',g:'buy',n:'MDF base board',q:['62×50 cm','104×84 cm'],p:[6,15],d:'A flat, heavy board so the frame stays square and the canvas lies level.',t:'Bauhaus or OBI will cut it for you. 18 mm thick.'},
+ {id:'canvas',g:'sup',n:'Stretched canvas',q:['30×40 cm','60×80 cm'],p:[3,12],d:'The painting surface. Florian works in two fixed sizes, which keeps the setup repeatable.',t:'Buy a 5-pack: the price per canvas drops a lot.'},
+ {id:'paint',g:'sup',n:'Heavy-body acrylic paints',q:'set',p:[18,18],d:'Used straight from the bottle, undiluted, so the brush leaves raised ridges.',t:'Start with 5 to 6 bright colours plus white.'},
+ {id:'brushes',g:'sup',n:'Flat synthetic brushes',q:'set',p:[8,8],d:'The flat brush drags each paint dot into a wide, striped band.',t:'Try 20 to 40 mm wide brushes. Wash them right after each run.'}
+];
+const SRC={
+ shield:[['AZ-Delivery (DE) – shield + 4 drivers','€13.99','https://www.az-delivery.de/en/products/cnc-shield-v3-bundle-mit-4-stueck-a4988-schrittmotor-stepper-mit-kuehlkoerper-fuer-arduino-3d-drucker'],['eBay (CN seller) – cheapest, slow','from €3.41','https://www.ebay.de/itm/403798017035'],['Used: inside any old Ender 3','donor','https://www.kleinanzeigen.de/s-ender-3/k0']],
+ motors:[['openelab – HANPOSE 17HS4401S','€7.05 each','https://openelab.io/de/products/hanpose-nema17-42mm-12v-stepper'],['eBay – StepperOnline 17HS19 45Ncm','€17.25 each','https://www.ebay.de/p/25025892486'],['Used: Ender 3 has 4 of them','donor','https://www.kleinanzeigen.de/s-nema-17/k0']],
+ psu:[['eBay – Mean Well GST60A12 12V 5A','€14.99 + €3.85','https://www.ebay.de/p/910340547'],['eBay – cheap 12V 5A open frame','€6.44','https://www.ebay.de/itm/236175682334'],['Used: Ender 3 24V PSU works too','donor','https://www.kleinanzeigen.de/s-ender-3/k0']],
+ rails:[['eBay – vbd-profiltools 2020/2040','from €18.99','https://www.ebay.de/itm/186089369851'],['eBay – 4× 2040 1000 mm black','€62.99','https://ebay.de/itm/326188500076'],['Kleinanzeigen – leftover profiles','search','https://www.kleinanzeigen.de/s-aluprofil-2040/k0']],
+ plates:[['eBay – gantry plate set','€11.94','https://www.ebay.de/itm/297445103213'],['Fruugo – plate + 4 wheels','€19.95 free ship','https://www.fruugo.at/gantry-plate-set-for-v-type-aluminum-profiles-compatible-with-speed-applications/p-435498125-913353960'],['Used: Ender 3 has 3 sets','donor','https://www.kleinanzeigen.de/s-ender-3/k0']],
+ belt:[['eBay – 5 m GT2 + 20T pulley kit','US $14.99','https://www.ebay.de/itm/184577292816'],['eBay – 2 m GT2 + 2 pulleys kit','check','https://www.ebay.de/itm/291854013883'],['Used: Ender 3 belts + pulleys','donor','https://www.kleinanzeigen.de/s-ender-3/k0']],
+ servo:[['eBay – MG90S metal gear','€6.77','https://www.ebay.de/itm/275615796806'],['eBay (DE) – 5× MG90S','€12.99','https://www.ebay.de/itm/314922793060']]
+};
+const BY={};PARTS.forEach(p=>BY[p.id]=p);
+const STEPS=[
+ {k:'sketch',d:7,t:'Pencil sketch',s:'The plotter draws the design lightly in pencil on the canvas.'},
+ {k:'dots',d:3,t:'Paint dots',s:'You squeeze paint dots by hand along the sketched lines.'},
+ {k:'a',d:9,t:'Brush stroke',s:'The brush lowers and drags each dot into a striped band.'},
+ {k:'move',d:1.6,t:'Lift and move',s:'The servo lifts the brush and the head travels to the next colour.'},
+ {k:'b',d:9,t:'Next colour',s:'Clean or swap the brush, then the next path paints.'},
+ {k:'done',d:3.5,t:'Dry, photo, sell',s:'Let it dry, photograph it, and list it in your online shop.'}
+];
+let size='p',view3='3d',playing=true,statusOn=true,selId=null;
+const eur=n=>'€'+Math.round(n);
+const qOf=p=>Array.isArray(p.q)?p.q[size==='s'?0:1]:p.q;
+const prOf=p=>p.p[size==='s'?0:1];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+function totals(){
+ const s=g=>PARTS.filter(p=>p.g===g).reduce((a,p)=>a+prOf(p),0);
+ $('kBuy').textContent=eur(s('buy'));$('kSup').textContent=eur(s('sup'));
+ $('kOwn').textContent=PARTS.filter(p=>p.g==='own').length+' items';
+ $('kSize').textContent=size==='s'?'30×40 cm':'60×80 cm';
+ $('tBuy').textContent=eur(s('buy'));$('tSup').textContent=eur(s('sup'));
+}
+function rowHtml(p){return `<div class="row${p.id===selId?' sel':''}" tabindex="0" data-id="${p.id}"><b>${esc(p.n)}</b><em>${p.g==='own'?'owned':eur(prOf(p))}</em><small>${esc(qOf(p))} · ${esc(p.d)}</small></div>`}
+function lists(){
+ $('lBuy').innerHTML=PARTS.filter(p=>p.g==='buy').map(rowHtml).join('');
+ $('lSup').innerHTML=PARTS.filter(p=>p.g==='sup').map(rowHtml).join('');
+ $('lOwn').innerHTML=PARTS.filter(p=>p.g==='own').map(rowHtml).join('');
+}
+function info(){
+ const el=$('info');
+ if(!selId){el.innerHTML=`<span class="chip buy">Start here</span><h2>Click any part</h2><p>Pink parts are what you still need to buy. Green parts are already in your Elegoo kit or toolbox. Amber is paint, brushes and canvas.</p><p class="t">Try “Follow brush” to watch the brush drag the paint dots into stripes up close.</p>`;return}
+ const p=BY[selId],c={own:['own','You own this'],buy:['buy','To buy'],sup:['sup','Art supply']}[p.g];
+ el.innerHTML=`<span class="chip ${c[0]}">${c[1]}</span><h2>${esc(p.n)}</h2><div class="price">${esc(qOf(p))}${p.g==='own'?' · already owned':' · about '+eur(prOf(p))}</div><p>${esc(p.d)}</p><p class="t">${esc(p.t)}</p>${SRC[p.id]?`<div class="src"><b>Where to buy</b>${SRC[p.id].map(s=>`<a href="${esc(s[2])}" target="_blank" rel="noopener"><span>${esc(s[0])}</span><em>${esc(s[1])}</em></a>`).join('')}</div>`:''}`;
+}
+function stepsHtml(cur){$('steps').innerHTML=STEPS.filter(s=>s.k!=='move').map((s,i)=>`<div class="${s.k===cur||(cur==='move'&&s.k==='a')?'on':''}"><b>${i+1}. ${esc(s.t)}</b><span>${esc(s.s)}</span></div>`).join('')}
+let lastStep='';
+
+const view=$('view');
+let W=view.clientWidth,H=view.clientHeight;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(36,W/H,0.5,2000);
+const rd=new THREE.WebGLRenderer({antialias:true,alpha:true});
+rd.setPixelRatio(Math.min(window.devicePixelRatio,2));rd.setSize(W,H);view.prepend(rd.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8a8a,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.65);sun.position.set(60,120,80);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,0.25);fill.position.set(-80,50,-60);scene.add(fill);
+
+let root=new THREE.Group();scene.add(root);
+let meshesById={},pick=[];
+function M(c,id,par,geo){
+ const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:c}));
+ if(id){m.userData.id=id;(meshesById[id]=meshesById[id]||[]).push(m);pick.push(m)}
+ (par||root).add(m);return m;
+}
+function box(w,h,d,c,x,y,z,id,par){const m=M(c,id,par,new THREE.BoxGeometry(w,h,d));m.position.set(x,y,z);return m}
+function cyl(r1,r2,l,c,ax,x,y,z,id,par,seg){const m=M(c,id,par,new THREE.CylinderGeometry(r1,r2,l,seg||18));if(ax==='x')m.rotation.z=Math.PI/2;if(ax==='z')m.rotation.x=Math.PI/2;m.position.set(x,y,z);return m}
+function motor(x,y,z,par,ax){const g=new THREE.Group();g.position.set(x,y,z);par.add(g);box(4.2,4.2,4.2,0x2b2b2b,0,0,0,'motors',g);box(4.3,.5,4.3,0x9a9a9a,0,1.7,0,'motors',g);box(4.3,.5,4.3,0x9a9a9a,0,-1.7,0,'motors',g);const s=ax==='y'?[0,3,0]:[0,0,3];cyl(.8,.8,1.2,0xb0b0b0,ax,s[0],s[1],s[2],'belt',g);return g}
+
+let S,G,Hd,B,Pc,CT,zF,paths=[],ribbons=[],sketch,dots=[];
+function build(){
+ scene.remove(root);root=new THREE.Group();scene.add(root);meshesById={};pick=[];
+ S=size==='p'?{cw:80,cd:60,bw:104,bd:84,rh:4,bW:3.6}:{cw:40,cd:30,bw:62,bd:50,rh:2,bW:2.6};
+ const hx=S.bw/2,hz=S.bd/2,TW=S.bw+52,TD=S.bd+30;
+ box(TW,3,TD,0xc9c5bd,0,-1.5,4);
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>box(4,60,4,0x9e9a93,a*(TW/2-4),-33,4+b*(TD/2-4)));
+ box(S.bw,1.8,S.bd,0xd9c39f,0,.9,0,'base');
+ box(S.cw,1.8,S.cd,0xf6f4ee,0,2.7,0,'canvas');CT=3.6;
+ const rx=S.cw/2+8,RY=CT+4,rl=S.bd-4;
+ [-1,1].forEach(s=>{box(2,S.rh,rl,0xc4cad1,s*rx,RY,0,'rails');[-1,1].forEach(e=>box(3.2,RY-S.rh/2-1.8,3.2,0x6f757c,s*rx,1.8+(RY-S.rh/2-1.8)/2,e*(rl/2-2),'hw'))});
+ G=new THREE.Group();root.add(G);
+ const GY=RY+S.rh/2+5,gw=2,gl=2*rx+10;
+ box(gl,S.rh,gw,0xc4cad1,0,GY,0,'rails',G);
+ [-1,1].forEach(s=>{box(.6,S.rh+8,10,0x3d434a,s*(rx+1.8),(RY+GY)/2,0,'plates',G);[-3.2,3.2].forEach(z=>{cyl(1.2,1.2,.9,0x222222,'x',s*(rx+1.1),RY+S.rh/2+1.2,z,'plates',G,14);cyl(1.2,1.2,.9,0x222222,'x',s*(rx+1.1),RY-S.rh/2-1.2,z,'plates',G,14)})});
+ const ys=size==='p'?[-1,1]:[1];
+ ys.forEach(s=>{motor(s*(rx+5),RY,0,G,'x');});
+ [-1,1].forEach(s=>{box(.25,.2,rl,0x1b1b1b,s*(rx-1.3),RY+S.rh/2+.15,0,'belt')});
+ motor(-(gl/2+3),GY,0,G,'y');
+ box(gl,.2,.25,0x1b1b1b,0,GY+S.rh/2+.15,gw/2+.2,'belt',G);
+ Hd=new THREE.Group();G.add(Hd);
+ const pz=gw/2+1.2;zF=pz+3.2;
+ box(10,S.rh+9,.6,0x3d434a,0,GY,pz,'plates',Hd);
+ [-3,3].forEach(x=>{cyl(1,1,.8,0x222222,'z',x,GY+S.rh/2+1.1,pz-.9,'plates',Hd,14);cyl(1,1,.8,0x222222,'z',x,GY-S.rh/2-1.1,pz-.9,'plates',Hd,14)});
+ [-2.4,2.4].forEach(x=>cyl(.3,.3,14,0xd5d9de,'y',x,GY-3,zF,'zhead',Hd));
+ box(6.6,1,2.6,0x2a2a2a,0,GY+4.4,zF,'zhead',Hd);
+ cyl(.55,.55,3.2,0xb0b0b0,'y',0,GY+2.4,zF,'zhead',Hd,10);
+ box(2.4,1.3,2.6,0x3b7dd8,-4.4,GY+3.4,pz+1.6,'servo',Hd);box(2.6,.3,.6,0xf2f2f2,-4.4,GY+4.2,pz+2.6,'servo',Hd);
+ B=new THREE.Group();Hd.add(B);
+ box(6.2,2.2,2.6,0xff2f7a,0,GY-.6,zF,'zhead',B);
+ cyl(.5,.5,GY-1.6-CT-3.2,0xb3542b,'y',0,(GY-1.6+CT+3.2)/2,zF,'brushes',B);
+ box(S.bW*0.9,1.6,.7,0xb8b8b8,0,CT+3,zF,'brushes',B);
+ box(S.bW,2.2,.5,0xe9d7b5,0,CT+1.1,zF,'brushes',B);
+ Pc=new THREE.Group();Hd.add(Pc);
+ cyl(.4,.4,GY-1.6-CT,0xf2c230,'y',0,(GY-1.6+CT)/2+.4,zF,'zhead',Pc,6);cyl(.4,.02,.9,0x333333,'y',0,CT+.45,zF,'zhead',Pc,6);
+ Pc.visible=false;
+ const ex=-(hx+14),ez=-hz+10;
+ box(11,4,6,0x7a7a7a,ex,2,ez+18,'psu');
+ box(6.9,.4,5.3,0x1a6b9c,ex,.3,ez,'uno');box(6.6,.8,5,0x2e8b57,ex,1.1,ez,'shield');
+ [-2.4,-.8,.8,2.4].forEach(x=>box(1.2,1,1.4,0x7a2e8e,ex+x,2,ez-.6,'shield'));
+ [0xe53935,0xfdd835,0x43a047,0x1e88e5].forEach((c,i)=>box(.3,.3,14,c,ex+3+i*.5,.3,ez+9,'wires'));
+ const tx=hx+15;
+ box(7,1.6,13,0xc62828,tx,.8,-hz+12,'meter');box(5.2,.2,3.6,0x9fd3a6,tx,1.7,-hz+8.6,'meter');cyl(1.6,1.6,.4,0x222222,'y',tx,1.8,-hz+13,'meter');
+ box(10,6,8,0x253546,tx,3,-hz+28,'solder');box(5,2,.2,0x6fc3ff,tx,4,-hz+23.9,'solder');cyl(.5,.5,14,0x1b1b1b,'z',tx+7,1,-hz+30,'solder',null,10);
+ [0xff2f7a,0xff8a1f,0x2d5bff,0x7d3cff,0xffd400,0xf4f4f4].forEach((c,i)=>{cyl(1.6,1.6,7,c,'y',hx+8+(i%3)*4,3.5,hz-4+Math.floor(i/3)*4.5,'paint');cyl(.6,.9,1.6,0x222222,'y',hx+8+(i%3)*4,7.8,hz-4+Math.floor(i/3)*4.5,'paint',null,10)});
+ cyl(2.4,2,6,0xdddddd,'y',hx+24,3,hz,'brushes');[-.8,0,.8].forEach((o,i)=>cyl(.35,.35,12,[0xb3542b,0x3b3b3b,0xb3542b][i],'y',hx+24+o,8,hz+o*.6,'brushes',null,8));
+ makePaths();applyStatus();
+ const r=size==='p'?175:115;orb.rad=r;orb.minR=size==='p'?40:28;orb.maxR=r*2.2;setView(view3,true);
+ reset();
+}
+function makePaths(){
+ const sx=S.cw/2*.82,sz=S.cd/2*.82,V=(a)=>a.map(([x,z])=>new THREE.Vector3(x*sx,0,z*sz));
+ const defs=[
+  {w:[[-.9,-.72],[.45,-.72],[.82,-.4],[.45,-.12],[-.45,-.12],[-.82,.18],[-.45,.48],[.6,.48],[.9,.78]],c:[0xff2f7a,0xff8a1f]},
+  {w:[[-.15,-.95],[-.15,.1],[.05,.55],[.35,.72],[.62,.45],[.62,-.2],[.4,-.55],[.85,-.9]],c:[0x2d5bff,0x9b3cff]}
+ ];
+ paths=defs.map(d=>{const cv=new THREE.CatmullRomCurve3(V(d.w),false,'catmullrom',.4);return{pts:cv.getSpacedPoints(420),c:d.c}});
+ ribbons=paths.map(p=>ribbon(p));
+ sketch=paths.map(p=>{const sp=[];p.pts.forEach(v=>sp.push(v.x,CT+.03,v.z));const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sg.setDrawRange(0,0);const l=new THREE.Line(sg,new THREE.LineBasicMaterial({color:0x8a8a8a}));root.add(l);return l});
+ dots=[];paths.forEach((p,pi)=>{for(let i=10;i<p.pts.length;i+=46){const u=i/(p.pts.length-1),col=new THREE.Color(p.c[0]).lerp(new THREE.Color(p.c[1]),u);const m=new THREE.Mesh(new THREE.SphereGeometry(S.bW*.32,14,10),new THREE.MeshLambertMaterial({color:col}));m.scale.set(1,.55,1);m.position.set(p.pts[i].x,CT+.25,p.pts[i].z);m.userData={pi,u};m.visible=false;root.add(m);dots.push(m)}});
+}
+function ribbon(p){
+ const K=7,w=S.bW,sw=w/K*.72,pos=[],col=[],pts=p.pts,c0=new THREE.Color(p.c[0]),c1=new THREE.Color(p.c[1]);
+ for(let i=0;i<pts.length-1;i++){
+  const a=pts[i],b=pts[i+1],t=new THREE.Vector3().subVectors(b,a).normalize(),n=new THREE.Vector3(-t.z,0,t.x);
+  const ca=c0.clone().lerp(c1,i/(pts.length-1));
+  for(let k=0;k<K;k++){
+   const o=(k-(K-1)/2)*(w/K),y=CT+.06+(k%2)*.04,cc=ca.clone().offsetHSL(0,0,(k%2?.06:-.04));
+   const q=[[a,o-sw/2],[a,o+sw/2],[b,o-sw/2],[b,o+sw/2]].map(([v,f])=>[v.x+n.x*f,y,v.z+n.z*f]);
+   [q[0],q[2],q[1],q[1],q[2],q[3]].forEach(v=>{pos.push(...v);col.push(cc.r,cc.g,cc.b)});
+  }
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setDrawRange(0,0);
+ const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide}));root.add(m);m.userData.per=K*6;return m;
+}
+
+const C_OWN=new THREE.Color(0x19a34f),C_BUY=new THREE.Color(0xff2f7a),C_SUP=new THREE.Color(0xff9a1f),C_NONE=new THREE.Color(0),C_SEL=new THREE.Color(0xffffff);
+let hoverId=null;
+function applyStatus(){
+ Object.keys(meshesById).forEach(id=>{const g=BY[id].g;meshesById[id].forEach(m=>{
+  let c=C_NONE,k=0;
+  if(statusOn){c=g==='own'?C_OWN:g==='buy'?C_BUY:C_SUP;k=.32}
+  if(id===hoverId){k=Math.max(k,.3);if(!statusOn)c=C_SEL}
+  if(id===selId){c=statusOn?c:C_SEL;k=.62}
+  m.material.emissive.copy(c).multiplyScalar(k)})});
+}
+function select(id){selId=id;info();lists();applyStatus();bindRows()}
+function bindRows(){document.querySelectorAll('.row').forEach(r=>{r.onclick=()=>{select(r.dataset.id);view.scrollIntoView({behavior:'smooth',block:'center'})};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.onclick()}}})}
+
+const orb={th:.75,ph:.92,rad:175,minR:40,maxR:380,tgt:new THREE.Vector3(0,4,0)};
+function place(){const o=orb;cam.position.set(o.tgt.x+o.rad*Math.sin(o.ph)*Math.sin(o.th),o.tgt.y+o.rad*Math.cos(o.ph),o.tgt.z+o.rad*Math.sin(o.ph)*Math.cos(o.th));cam.lookAt(o.tgt)}
+function setView(v,keepR){
+ view3=v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ const big=size==='p'?175:115;
+ if(v==='3d'){orb.th=.75;orb.ph=.92;orb.rad=big;orb.tgt.set(0,4,0)}
+ if(v==='top'){orb.th=0;orb.ph=.04;orb.rad=big*.95;orb.tgt.set(0,4,0)}
+ if(v==='front'){orb.th=0;orb.ph=1.28;orb.rad=big*.9;orb.tgt.set(0,8,0)}
+ if(v==='brush'){orb.th=.55;orb.ph=.82;orb.rad=size==='p'?42:30}
+ place();
+}
+let drag=null,moved=0;const ray=new THREE.Raycaster(),mv=new THREE.Vector2(),tip=$('tip');
+function hit(e){const r=rd.domElement.getBoundingClientRect();mv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(pick,false)[0];return h?h.object.userData.id:null}
+view.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0;view.setPointerCapture(e.pointerId);view.style.cursor='grabbing'});
+view.addEventListener('pointermove',e=>{
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);orb.th-=dx*.007;orb.ph=Math.min(1.52,Math.max(.03,orb.ph-dy*.007));drag={x:e.clientX,y:e.clientY};place();tip.style.display='none';return}
+ if(e.pointerType!=='mouse')return;
+ const id=hit(e),r=view.getBoundingClientRect();
+ if(id!==hoverId){hoverId=id;applyStatus()}
+ if(id){tip.textContent=BY[id].n;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.style.display='block';view.style.cursor='pointer'}else{tip.style.display='none';view.style.cursor='grab'}
+});
+view.addEventListener('pointerup',e=>{view.style.cursor='grab';if(drag&&moved<6){const id=hit(e);select(id)}drag=null});
+view.addEventListener('pointerleave',()=>{tip.style.display='none';if(hoverId){hoverId=null;applyStatus()}});
+view.addEventListener('wheel',e=>{e.preventDefault();orb.rad=Math.min(orb.maxR,Math.max(orb.minR,orb.rad*(1+e.deltaY*.001)));place()},{passive:false});
+
+let T=0,pi=0;
+function reset(){T=0;pi=0;ribbons.forEach(r=>r.geometry.setDrawRange(0,0));sketch.forEach(l=>l.geometry.setDrawRange(0,0));dots.forEach(d=>{d.visible=false;d.scale.set(1,.55,1)});}
+function headTo(v,up){Hd.position.x=v.x;G.position.z=v.z-zF;B.position.y+=( (up?2.4:0)-B.position.y)*.25;Pc.position.y+=((up?1.6:0)-Pc.position.y)*.25}
+function phaseAt(t){let a=0;for(const s of STEPS){if(t<a+s.d)return{s,u:(t-a)/s.d};a+=s.d}return null}
+const ease=u=>u<.5?2*u*u:1-((-2*u+2)**2)/2;
+function tick(dt){
+ T+=dt;let ph=phaseAt(T);if(!ph){reset();ph=phaseAt(0)}
+ const {s,u}=ph;
+ if(s.k!==lastStep){lastStep=s.k;stepsHtml(s.k);$('phase').textContent=STEPS.findIndex(x=>x.k===s.k)+(s.k==='move'||s.k==='b'||s.k==='done'?0:1)+'. '+s.t;if(s.k==='move')$('phase').textContent='3. Lift and move';if(s.k==='b')$('phase').textContent='4. Next colour';if(s.k==='done')$('phase').textContent='5. Dry, photo, sell'}
+ const n0=paths[0].pts.length,n1=paths[1].pts.length;
+ Pc.visible=s.k==='sketch';B.visible=!Pc.visible;
+ if(s.k==='sketch'){const tot=n0+n1,i=Math.min(tot-1,Math.floor(u*tot));sketch[0].geometry.setDrawRange(0,Math.min(i+1,n0));sketch[1].geometry.setDrawRange(0,Math.max(0,i+1-n0));const v=i<n0?paths[0].pts[i]:paths[1].pts[i-n0];headTo(v,i===n0);}
+ else if(s.k==='dots'){sketch[0].geometry.setDrawRange(0,n0);sketch[1].geometry.setDrawRange(0,n1);const k=Math.floor(u*dots.length*1.05);dots.forEach((d,j)=>d.visible=j<k);headTo(paths[0].pts[0],true)}
+ else if(s.k==='a'||s.k==='b'){const p=s.k==='a'?0:1,P=paths[p],i=Math.min(P.pts.length-2,Math.floor(ease(u)*(P.pts.length-1)));if(s.k==='b')ribbons[0].geometry.setDrawRange(0,(n0-1)*ribbons[0].userData.per);ribbons[p].geometry.setDrawRange(0,(i+1)*ribbons[p].userData.per);headTo(P.pts[i],u>.985);dots.forEach(d=>{d.visible=true;if(d.userData.pi===p&&d.userData.u<=i/(P.pts.length-1)+.01)d.scale.set(.001,.001,.001)})}
+ else if(s.k==='move'){const a=paths[0].pts[n0-1],b=paths[1].pts[0],v=a.clone().lerp(b,ease(u));headTo(v,true)}
+ else{headTo(paths[1].pts[n1-1],true);ribbons.forEach((r,j)=>r.geometry.setDrawRange(0,(paths[j].pts.length-1)*r.userData.per))}
+ if(view3==='brush'){const w=new THREE.Vector3();B.getWorldPosition(w);orb.tgt.set(Hd.position.x,CT+2,G.position.z+zF);place()}
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing)tick(dt);rd.render(scene,cam);requestAnimationFrame(loop)}
+
+function setSize(z){size=z;$('szS').setAttribute('aria-pressed',z==='s');$('szP').setAttribute('aria-pressed',z==='p');totals();lists();info();build();bindRows()}
+$('szS').onclick=()=>setSize('s');$('szP').onclick=()=>setSize('p');
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause painting':'Play painting';$('play').setAttribute('aria-pressed',!playing)};
+$('stat').onclick=()=>{statusOn=!statusOn;$('stat').setAttribute('aria-pressed',statusOn);applyStatus()};
+const ro=new ResizeObserver(()=>{W=view.clientWidth;H=view.clientHeight;cam.aspect=W/H;cam.updateProjectionMatrix();rd.setSize(W,H)});ro.observe(view);
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){playing=false;$('play').textContent='Play painting';$('play').setAttribute('aria-pressed','true')}
+totals();lists();info();stepsHtml('sketch');build();bindRows();
+if(!playing){T=STEPS.slice(0,5).reduce((a,s)=>a+s.d,0)+.5;tick(0)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
