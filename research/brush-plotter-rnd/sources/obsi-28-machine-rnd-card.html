@@ -1,0 +1,204 @@
+<p>Florian Markus paints mainly with a <strong>self-built XY brush plotter</strong>, a belt-driven gantry up to about 1300 × 2000 mm that moves a real brush. You can build a 900 × 1200 mm version from about <strong>€550–1,100</strong> of parts.</p>
+
+<h3>1. Where the two scrapes agree and disagree</h3>
+<p>Both scrapes found the same main machine. Each one also found things the other missed, and I checked the disputed claims again on 17 Dec.</p>
+<figure aria-label="Comparison of the DeepSeek and Opus scrape findings">
+<svg viewBox="0 0 750 300" width="100%" role="img">
+  <rect x="0" y="0" width="750" height="104" rx="8" fill="var(--ok-dim)"/>
+  <text x="14" y="24" font-size="14" fill="var(--fg-1)" font-weight="600">Both found (his own words)</text>
+  <text x="14" y="48" fill="var(--fg-1)">• Custom 2-axis gantry, about 1300 × 2000 mm, servo moves the brush up and down</text>
+  <text x="14" y="68" fill="var(--fg-1)">• Paths are G-code from generative code (Processing, Perlin noise); a pen dry run comes first</text>
+  <text x="14" y="88" fill="var(--fg-1)">• He places the paint blobs by hand; he also owns a Bantam Tools NextDraw</text>
+  <rect x="0" y="114" width="368" height="186" rx="8" fill="var(--bg-2)" stroke="var(--line-1)"/>
+  <text x="14" y="138" font-size="14" fill="var(--fg-1)" font-weight="600">Only DeepSeek (OBSI-26)</text>
+  <text x="14" y="162" fill="var(--fg-1)">• An ABB 6-axis arm with a pastel pickup</text>
+  <text x="14" y="182" fill="var(--fg-1)">• Self-built palette that mixes colours</text>
+  <text x="26" y="200" fill="var(--fg-1)">while the plotter paints</text>
+  <text x="14" y="220" fill="var(--fg-1)">• "five plotters and a robot arm"</text>
+  <text x="14" y="246" fill="var(--ok)" font-size="11" font-family="var(--font-mono)">✓ I re-read all three Instagram posts today</text>
+  <text x="14" y="270" fill="var(--warn)" font-size="11" font-family="var(--font-mono)">✗ calls the big plotter an "extended AxiDraw"</text>
+  <text x="14" y="286" fill="var(--fg-3)" font-size="11" font-family="var(--font-mono)">  his photos show a separate gantry design</text>
+  <rect x="382" y="114" width="368" height="186" rx="8" fill="var(--bg-2)" stroke="var(--line-1)"/>
+  <text x="396" y="138" font-size="14" fill="var(--fg-1)" font-weight="600">Only Opus (OBSI-27)</text>
+  <text x="396" y="162" fill="var(--fg-1)">• New machine has a motorised Z-axis</text>
+  <text x="408" y="180" fill="var(--fg-1)">for brush pressure (Aug 2026 video)</text>
+  <text x="396" y="200" fill="var(--fg-1)">• 3D-printed carriage, belts, drag chain</text>
+  <text x="396" y="220" fill="var(--fg-1)">• Vintage Roland DXY-1300 pen plotters,</text>
+  <text x="408" y="238" fill="var(--fg-1)">being converted to watercolour</text>
+  <text x="396" y="262" fill="var(--warn)" font-size="11" font-family="var(--font-mono)">✗ said Instagram was unreadable</text>
+  <text x="396" y="278" fill="var(--fg-3)" font-size="11" font-family="var(--font-mono)">  so it missed the arm and the palette</text>
+</svg>
+</figure>
+
+<h3>2. The two generations of his machine</h3>
+<p>Version 1 (2024) lifts the brush with a hobby servo; version 2 (2026) moves it on a small linear rail.</p>
+<figure class="inf-pictures">
+<img src="../evidence/obsi-28/v2-sakura-z-head.jpg" alt="His newer machine painting a sakura: white 3D-printed carriage on an aluminium rail, toothed belt, white drag chain, and a thin brush in a clamp on a small vertical rail." width="506" height="900">
+<img src="../evidence/obsi-28/v1-servo-brush-plotter.jpg" alt="His older machine: a long aluminium gantry on a black frame, a small carriage with a servo and a brush, moving through red paint blobs placed by hand on a canvas with faint pen guide lines." width="1280" height="720">
+<figcaption>Large: version 2 with Z rail and drag chain (Sakura, 2026). Small: version 1 with servo lift and hand-placed paint blobs (2024).</figcaption>
+</figure>
+
+<h3>3. What the machine is made of</h3>
+<p>Seen from above, it is a flat bed with two parallel Y rails, one moving X beam, and a brush head on the beam.</p>
+<figure aria-label="Top view of a brush plotter with labelled parts">
+<svg viewBox="0 0 750 340" width="100%" role="img">
+  <rect x="60" y="30" width="520" height="290" rx="4" fill="var(--bg-2)" stroke="var(--line-2)"/>
+  <text x="70" y="312" font-size="11" font-family="var(--font-mono)" fill="var(--fg-3)">bed: 18 mm plywood / MDF, flat to ±0.5 mm</text>
+  <rect x="140" y="90" width="300" height="180" fill="var(--bg-0)" stroke="var(--line-1)"/>
+  <text x="290" y="235" text-anchor="middle" fill="var(--fg-2)">canvas 600 × 800 mm</text>
+  <rect x="60" y="30" width="22" height="290" fill="var(--idle)"/>
+  <rect x="558" y="30" width="22" height="290" fill="var(--idle)"/>
+  <text x="71" y="22" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">Y rail</text>
+  <text x="569" y="22" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">Y rail</text>
+  <rect x="50" y="130" width="540" height="26" rx="3" fill="var(--fg-3)"/>
+  <rect x="38" y="124" width="30" height="38" fill="var(--fg-2)"/>
+  <rect x="572" y="124" width="30" height="38" fill="var(--fg-2)"/>
+  <rect x="300" y="116" width="54" height="54" rx="4" fill="var(--accent)"/>
+  <circle cx="327" cy="143" r="6" fill="var(--bg-0)"/>
+  <line x1="590" y1="100" x2="380" y2="100" stroke="var(--fg-3)" stroke-dasharray="4 3"/>
+  <line x1="44" y1="166" x2="44" y2="300" stroke="var(--fg-3)" stroke-width="1"/>
+  <g font-size="12.5" fill="var(--fg-1)">
+    <line x1="602" y1="143" x2="620" y2="143" stroke="var(--line-2)"/><text x="624" y="139">X beam: 2040/2080</text><text x="624" y="155">extrusion + rail</text>
+    <line x1="602" y1="135" x2="620" y2="70" stroke="var(--line-2)"/><text x="624" y="62">Y motors: 2 × NEMA 17</text><text x="624" y="78">one per side</text>
+    <line x1="354" y1="130" x2="620" y2="205" stroke="var(--line-2)"/><text x="624" y="200">Brush head:</text><text x="624" y="216">servo or Z stepper</text><text x="624" y="232">+ brush clamp</text>
+    <text x="624" y="270">X motor + drag chain</text><text x="624" y="286">ride on the beam</text>
+  </g>
+  <text x="485" y="94" font-size="11" font-family="var(--font-mono)" fill="var(--fg-3)">drag chain</text>
+</svg>
+</figure>
+
+<h3>4. How the electronics connect</h3>
+<p>One 24 V supply feeds an ESP32 controller running FluidNC, which drives four motors and reads the home switches.</p>
+<figure aria-label="Electronics wiring diagram">
+<svg viewBox="0 0 750 250" width="100%" role="img">
+  <g font-size="12.5" fill="var(--fg-1)">
+  <rect x="10" y="20" width="140" height="56" rx="6" fill="var(--bg-2)" stroke="var(--line-2)"/><text x="80" y="44" text-anchor="middle">Laptop</text><text x="80" y="62" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">G-code file</text>
+  <rect x="10" y="150" width="140" height="56" rx="6" fill="var(--bg-2)" stroke="var(--line-2)"/><text x="80" y="174" text-anchor="middle">24 V PSU 150 W</text><text x="80" y="192" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">via E-stop switch</text>
+  <rect x="250" y="70" width="190" height="100" rx="8" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="345" y="104" text-anchor="middle" font-size="14" font-weight="600">Controller</text>
+  <text x="345" y="124" text-anchor="middle">ESP32 + FluidNC</text>
+  <text x="345" y="144" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">4 × TMC2209 drivers</text>
+  <line x1="150" y1="48" x2="250" y2="100" stroke="var(--fg-3)"/><text x="160" y="62" font-size="11" font-family="var(--font-mono)" fill="var(--fg-3)">Wi-Fi / USB</text>
+  <line x1="150" y1="178" x2="250" y2="145" stroke="var(--warn)" stroke-width="2"/><text x="168" y="152" font-size="11" font-family="var(--font-mono)" fill="var(--warn)">24 V</text>
+  <rect x="540" y="6" width="200" height="34" rx="5" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="552" y="28">X motor (NEMA 17)</text>
+  <rect x="540" y="48" width="200" height="34" rx="5" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="552" y="70">Y1 motor (NEMA 17)</text>
+  <rect x="540" y="90" width="200" height="34" rx="5" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="552" y="112">Y2 motor (NEMA 17)</text>
+  <rect x="540" y="132" width="200" height="34" rx="5" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="552" y="154">Z: stepper or servo</text>
+  <rect x="540" y="182" width="200" height="34" rx="5" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="552" y="204">Home switches × 4</text>
+  <line x1="440" y1="100" x2="540" y2="23" stroke="var(--fg-3)"/><line x1="440" y1="105" x2="540" y2="65" stroke="var(--fg-3)"/><line x1="440" y1="110" x2="540" y2="107" stroke="var(--fg-3)"/><line x1="440" y1="120" x2="540" y2="149" stroke="var(--fg-3)"/>
+  <line x1="440" y1="150" x2="540" y2="199" stroke="var(--fg-3)" stroke-dasharray="4 3"/>
+  </g>
+</svg>
+</figure>
+
+<h3>5. Parts list for a 900 × 1200 mm working area</h3>
+<p>This size fits his most common 600 × 800 mm canvas; going to 1300 × 2000 mm mainly needs longer and stiffer extrusion.</p>
+<table>
+<thead><tr><th>Part</th><th>Spec</th><th>Qty</th><th>Rough €</th><th>Where (DE/EU first)</th><th>Basis</th></tr></thead>
+<tbody>
+<tr><td colspan="6"><strong>Frame and motion</strong></td></tr>
+<tr><td>Aluminium extrusion</td><td>2040 V-slot (Y), 2080 or 4040 (X beam)</td><td>≈ 8 m</td><td>90–180</td><td>Motedis, Dold Mechatronik, Rat Rig (PT)</td><td>Seen</td></tr>
+<tr><td>Linear rails</td><td>MGN12H, 2 × 1200 + 1 × 1000 mm; MGN9 150 mm for Z</td><td>4</td><td>70–160</td><td>eBay.de, Dold Mechatronik; Hiwin if budget allows</td><td>Seen (v2)</td></tr>
+<tr><td>Belts and pulleys</td><td>GT2 belt 9–10 mm wide, 20T pulleys, idlers</td><td>≈ 7 m</td><td>30–60</td><td>Dold Mechatronik, Rat Rig</td><td>Seen</td></tr>
+<tr><td>Drag chain</td><td>10 × 20 mm cable chain</td><td>≈ 2 m</td><td>10–20</td><td>Motedis, Igus (DE)</td><td>Seen (v2)</td></tr>
+<tr><td>Printed parts</td><td>Carriage, brackets, brush clamp in PETG</td><td>2 kg</td><td>25–45</td><td>Prusa (CZ) or Extrudr (AT) filament</td><td>Seen (v2)</td></tr>
+<tr><td>Bed and table</td><td>18 mm birch plywood, canvas clips</td><td>1</td><td>50–90</td><td>Local hardware store</td><td>Inferred</td></tr>
+<tr><td>Screws, T-nuts, brackets</td><td>M5 and M3 kit</td><td>1</td><td>30–50</td><td>Motedis, Rat Rig</td><td>Inferred</td></tr>
+<tr><td colspan="6"><strong>Electronics</strong></td></tr>
+<tr><td>Stepper motors</td><td>NEMA 17, 1.8°, ≈ 45 Ncm, 2 A</td><td>3–4</td><td>45–80</td><td>StepperOnline (DE warehouse)</td><td>Inferred</td></tr>
+<tr><td>Controller</td><td>ESP32 board with 4 drivers for FluidNC (MKS DLC32 has only 3)</td><td>1</td><td>30–90</td><td>Fruugo / eBay.de, Ooznest (UK)</td><td>Inferred</td></tr>
+<tr><td>Brush lift, v1 style</td><td>MG90S metal-gear servo</td><td>1</td><td>5–10</td><td>Reichelt, Berrybase</td><td>Seen (v1)</td></tr>
+<tr><td>Power supply</td><td>Mean Well LRS-150-24, 24 V 6.5 A</td><td>1</td><td>20–30</td><td>Reichelt, Conrad</td><td>Inferred</td></tr>
+<tr><td>Safety and sensing</td><td>Mushroom E-stop, 4 microswitch home switches</td><td>1 set</td><td>15–25</td><td>Reichelt, Conrad</td><td>Inferred</td></tr>
+<tr><td>Wiring</td><td>4-core shielded motor cable, ferrules, JST/XH connectors</td><td>1 set</td><td>25–40</td><td>Reichelt</td><td>Inferred</td></tr>
+<tr><td>Host computer (optional)</td><td>Raspberry Pi 4 or 5</td><td>1</td><td>50–80</td><td>Berrybase, Reichelt</td><td>Seen (he uses one on the vintage plotters)</td></tr>
+<tr><td colspan="6"><strong>Painting supplies</strong></td></tr>
+<tr><td>Brushes</td><td>Synthetic rounds and flats, size 2–12</td><td>6–10</td><td>25–60</td><td>Boesner, Gerstaecker</td><td>Seen</td></tr>
+<tr><td>Paint</td><td>Heavy-body acrylic (Amsterdam, Liquitex, Golden)</td><td>6–8 tubes</td><td>40–100</td><td>Boesner, Gerstaecker</td><td>Seen ("Acrylic on canvas")</td></tr>
+<tr><td>Canvas</td><td>Stretched cotton 60 × 80 cm</td><td>3–5</td><td>45–120</td><td>Boesner, Gerstaecker</td><td>Seen</td></tr>
+<tr><td colspan="3"><strong>DIY total</strong></td><td><mark>≈ 550–1,100</mark></td><td colspan="2">Off-the-shelf A1 NextDraw 2234: €2,406 at RobotShop EU (fact, Dec 2026), max 559 × 864 mm</td></tr>
+</tbody>
+</table>
+
+<h3>6. How to assemble it, step by step</h3>
+<p>The build goes from a flat, square base upwards to the brush, then software, then a pen test before any paint.</p>
+<figure aria-label="Ten numbered assembly steps in four phases">
+<svg viewBox="0 0 750 300" width="100%" role="img">
+  <g font-size="12.5" fill="var(--fg-1)">
+  <rect x="0" y="0" width="180" height="300" rx="8" fill="var(--bg-2)"/>
+  <rect x="190" y="0" width="180" height="300" rx="8" fill="var(--bg-2)"/>
+  <rect x="380" y="0" width="180" height="300" rx="8" fill="var(--bg-2)"/>
+  <rect x="570" y="0" width="180" height="300" rx="8" fill="var(--bg-2)"/>
+  <text x="12" y="24" font-size="14" font-weight="600">A · Frame</text>
+  <text x="202" y="24" font-size="14" font-weight="600">B · Motion</text>
+  <text x="392" y="24" font-size="14" font-weight="600">C · Electronics</text>
+  <text x="582" y="24" font-size="14" font-weight="600">D · Tune and test</text>
+  <text x="12" y="56">1  Build a flat table;</text><text x="30" y="74">level the bed</text>
+  <text x="12" y="104">2  Bolt Y extrusions</text><text x="30" y="122">to the sides; make</text><text x="30" y="140">diagonals equal</text>
+  <text x="12" y="170">3  Screw rails on;</text><text x="30" y="188">check they run</text><text x="30" y="206">parallel with a</text><text x="30" y="224">dial gauge or ruler</text>
+  <text x="202" y="56">4  Fit the X beam on</text><text x="220" y="74">both Y carriages</text>
+  <text x="202" y="104">5  Mount motors and</text><text x="220" y="122">pulleys; run and</text><text x="220" y="140">tension belts</text>
+  <text x="202" y="170">6  Build the head:</text><text x="220" y="188">Z rail or servo,</text><text x="220" y="206">brush clamp with</text><text x="220" y="224">thumbscrew</text>
+  <text x="392" y="56">7  Wire PSU via</text><text x="410" y="74">E-stop to the board;</text><text x="410" y="92">route motor cables</text><text x="410" y="110">in the drag chain</text>
+  <text x="392" y="140">8  Flash FluidNC;</text><text x="410" y="158">set 80 steps/mm,</text><text x="410" y="176">travel limits,</text><text x="410" y="194">homing, dual Y</text>
+  <text x="582" y="56">9  Home, then draw</text><text x="600" y="74">a 500 mm square</text><text x="600" y="92">with a pen; fix</text><text x="600" y="110">skew and size</text>
+  <text x="582" y="140">10 Set brush Z zero</text><text x="600" y="158">on the canvas; do</text><text x="600" y="176">a pen pass, place</text><text x="600" y="194">paint, brush pass</text>
+  </g>
+  <text x="12" y="284" font-size="11" font-family="var(--font-mono)" fill="var(--fg-3)">≈ 1 weekend</text>
+  <text x="202" y="284" font-size="11" font-family="var(--font-mono)" fill="var(--fg-3)">≈ 1 weekend</text>
+  <text x="392" y="284" font-size="11" font-family="var(--font-mono)" fill="var(--fg-3)">≈ 1–2 evenings</text>
+  <text x="582" y="284" font-size="11" font-family="var(--font-mono)" fill="var(--fg-3)">≈ 1 week of tests</text>
+</svg>
+</figure>
+
+<h3>7. How a painting is made on it</h3>
+<p>The paint is his hand's work; the machine only drags the brush along computed paths (his own words: "the application of paint remains manual").</p>
+<figure aria-label="Workflow from code to finished painting">
+<svg viewBox="0 0 750 90" width="100%" role="img">
+  <g font-size="12.5" fill="var(--fg-1)" text-anchor="middle">
+  <rect x="0" y="20" width="130" height="50" rx="6" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="65" y="42">Code paths</text><text x="65" y="60" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">Processing</text>
+  <rect x="155" y="20" width="130" height="50" rx="6" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="220" y="42">Make G-code</text><text x="220" y="60" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">vpype + Z moves</text>
+  <rect x="310" y="20" width="130" height="50" rx="6" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="375" y="42">Pen dry run</text><text x="375" y="60" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">guide lines</text>
+  <rect x="465" y="20" width="130" height="50" rx="6" fill="var(--accent-dim)" stroke="var(--accent)"/><text x="530" y="42">Place paint</text><text x="530" y="60" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">by hand</text>
+  <rect x="620" y="20" width="130" height="50" rx="6" fill="var(--bg-2)" stroke="var(--line-1)"/><text x="685" y="42">Brush pass</text><text x="685" y="60" font-size="11" font-family="var(--font-mono)" fill="var(--fg-2)">≈ 1 day / piece</text>
+  </g>
+  <g stroke="var(--fg-3)"><line x1="130" y1="45" x2="155" y2="45"/><line x1="285" y1="45" x2="310" y2="45"/><line x1="440" y1="45" x2="465" y2="45"/><line x1="595" y1="45" x2="620" y2="45"/></g>
+</svg>
+</figure>
+
+<h3>8. Reference builds to copy from</h3>
+<ul>
+<li><a href="https://github.com/openBrushograph/openBrushograph_hardware">openBrushograph</a>: open-source 3D-printed XY gantry with a brush Z mechanism, FluidNC/GRBL, paint pots and brush washing. Closest match, but small (about 130 × 120 mm).</li>
+<li><a href="https://wiki.sgmk-ssam.ch/wiki/Brushograph">Brushograph wiki (SGMK, Switzerland)</a>: setup guide, firmware settings and colour pickup scripts for the same machine.</li>
+<li><a href="https://forum.lightburnsoftware.com/t/great-success-using-lightburn-on-a-diy-brush-painting-machine/184352">LightBurn forum: brush-painting machine</a>: how they lift the brush between strokes and wash it.</li>
+<li><a href="https://blog.hackster.io/if-then-paint-a-six-axis-auto-painting-machine-b6c0a4fd6232">If Then Paint</a>: large gantry with brush rotation and tilt; shows where a 3-axis build can grow.</li>
+<li><a href="https://hackaday.com/2021/11/02/janksy-robot-paints-murals-one-dot-at-a-time">Janksy</a>: acrylic wall-painting robot with notes on paint handling.</li>
+<li><a href="https://openbrushograph.github.io/">openBrushograph tools site</a>: software and workshop files.</li>
+<li>His own: <a href="https://florianmarkus.com/blogs/work/brush-plot">Brush Plot</a>, <a href="https://www.youtube.com/watch?v=2XGAR-6tv0U">Teaching a Plotter How to Paint</a> (Z-axis), <a href="https://www.youtube.com/watch?v=RlWQp4ouI48">vintage plotters</a> (motor layout).</li>
+</ul>
+
+<details><summary>Fact versus inference, in detail</summary>
+<p><strong>Facts (his public words, re-checked 17 Dec):</strong> 2-axis machine about 1300 × 2000 mm with a servo-driven brush; a second 600 × 800 mm machine; brushstroke G-code; paint placed by hand after a pen pass; a later Z-axis for brush pressure; NextDraw named in the Starry Night video description; ABB arm with lead-through teaching and a pastel pickup (Instagram, 24 Nov 2026); synchronised colour-mixing palette (27 Nov 2026); "five plotters and a robot arm" (9 Nov 2026); Roland DXY-1300 plotters driven from a Raspberry Pi.</p>
+<p><strong>Seen in his photos (my reading):</strong> aluminium extrusion frame, toothed belts, linear rails, 3D-printed carriage, drag chain, small vertical rail for the brush, thumbscrew brush clamp.</p>
+<p><strong>Inferred (he never says):</strong> controller and firmware (FluidNC/GRBL-type is my guess), motor size, rail brand, belt width, bed build, and every price. Prices are 2026 web listings and estimates, not quotes.</p>
+</details>
+
+<details><summary>Practical notes before buying</summary>
+<ul>
+<li>At 2 m long, a single 2040 beam sags; use 2080 or 4040 for X, or start at 1200 mm.</li>
+<li>Drive both Y sides with their own motor and let FluidNC square them by homing both sides.</li>
+<li>A servo only gives up/down; a stepper Z lets you vary pressure along a stroke, which his newer work uses.</li>
+<li>Steps per mm: 200 steps × 16 microsteps ÷ (20 teeth × 2 mm) = 80 steps/mm for GT2 20T.</li>
+<li>Acrylic dries in minutes on a brush; keep a water pot and a wipe station in the path, as openBrushograph does.</li>
+<li>His ABB arm and palette are later add-ons; a used industrial arm costs several thousand euros and needs space and safety fencing. I did not price it.</li>
+</ul>
+</details>
+
+<details><summary>Sources and evidence</summary>
+<p>Scrapes: OBSI-26 (DeepSeek) report and <span class="inf-mono">transcript.md</span>; OBSI-27 (Opus) report and raw pages. I re-read the YouTube Starry Night description and three Instagram posts (DgI7WyDRmrE, DgQjSLsxLYx, Dfh9G0RkZc-) in the task browser without signing in. Prices: RobotShop EU (NextDraw 2234 €2,405.69), Fruugo and eBay.de listings (MKS DLC32 €29–48, MGN12H €12–25), the rest are estimates.</p>
+<p>Not done, as asked: setup-mattpocock and grill-me-with-docs have not been run.</p>
+</details>
+
+<details><summary>How this fits</summary>
+<p>Parent task OBSI-25 asked for the machine; OBSI-26 and OBSI-27 (both done) scraped it; this card is the comparison and R&D step. The project repository holds no build work yet. OBSI-29 (open) runs setup-mattpocock and grill-me-with-docs and waits for this task; pressing Done here lets it start. Your earlier choice to do R&D before the skills is kept.</p>
+</details>

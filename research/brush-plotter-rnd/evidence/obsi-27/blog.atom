@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en" xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:s="http://jadedpixel.com/-/spec/shopify">
+  <id>https://florianmarkus.com/blogs/work.atom</id>
+  <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work"/>
+  <link rel="self" type="application/atom+xml" href="https://florianmarkus.com/blogs/work.atom"/>
+  <title>Florian Markus - Work</title>
+  <updated>2026-04-19T13:23:27+02:00</updated>
+  <author>
+    <name>Florian Markus</name>
+  </author>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/layers</id>
+    <published>2026-04-19T13:23:27+02:00</published>
+    <updated>2026-04-19T13:24:59+02:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/layers"/>
+    <title>Layers</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p data-end="256" data-start="62">“Layers 01" explores a collaboration between human and machine. I place the paint while the robot moves the brush, creating a shared authorship in which neither fully controls the outcome.</p>
+<p data-is-only-node="" data-is-last-node="" data-end="528" data-start="258">Rather than aiming for perfection, our roles are deliberately interdependent: the robot’s programmed precision meets my intuitive decision-making. The work emerges as an accumulation of actions, where intention and execution continuously shift between human and machine.</p>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/sakura</id>
+    <published>2026-04-19T13:03:21+02:00</published>
+    <updated>2026-07-06T11:29:45+02:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/sakura"/>
+    <title>Sakura</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p>“Sakura” marks a shift toward more figurative work. Using my custom-built plotter, I explore new ways of working with a brush, focusing on the stroke itself.</p>
+<p>The machine follows a complex path generated through brushstroke-specific G-code, translating the intricate form of a sakura tree into movement. The natural subject contrasts with the rigid logic of the system, creating an unexpected tension that drives the work. Each piece takes around one day to complete.</p>
+<p>With this series, I set myself the challenge of developing an algorithm that can paint blossom trees more realistically over time. Each release is a new iteration: I refine the algorithm, generate a new version of the tree, and use that version to create a new series of paintings.</p>
+<p>Sakura 01 was the first iteration. Sakura 02 is the second. Sakura 03 will build on what I have learned from the previous versions.</p>
+<p>Over time, both the algorithm and the paintings continue to evolve. The Sakura series is a record of that development.</p>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/noise-series</id>
+    <published>2024-03-10T17:30:00+01:00</published>
+    <updated>2025-02-20T12:14:39+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/noise-series"/>
+    <title>Noise Series</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<div class="">
+<p>Van Gogh’s technique is endlessly fascinating. His rapid, intuitive approach involved working with wet paint, allowing colors to merge and interact through bold, dynamic brushstrokes. This method created a sense of movement and emotion that remains unparalleled. While the Pointillists of his era meticulously calculated the interplay of colors, Van Gogh abstracted motion and form, breathing life into his canvases in a way that continues to inspire artists worldwide.</p>
+<p> </p>
+<p>Here in the Netherlands, we are fortunate to have many opportunities to see Van Gogh’s works in person, and I have visited these collections countless times. His art inspired me to explore ways of capturing a similar sense of motion and energy using modern tools, such as a vector field.</p>
+<p> </p>
+<p>In my work, I use Perlin noise to create a rotating wave that moves at a steady, constant rhythm. Though the visual appearance may seem dynamic, it is driven by a precise, consistent motion, giving the piece a clean, structured flow.</p>
+<p> </p>
+<p>Much like in my other pieces, the paint is applied by hand, ensuring a personal and expressive touch. This interplay of emotion and technology creates a distinctive harmony in my work—a modern homage to Van Gogh’s timeless genius.</p>
+<p> </p>
+<p> </p>
+<p> </p>
+<p>Project name_     Brush plot Noise Series</p>
+<p>Material_         Acrylic on canvas<br>Date_             April 2024 - Ongoing<br>Location_  <strong>       </strong>Haarlem</p>
+<p> </p>
+</div>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/brush-plot</id>
+    <published>2024-02-20T17:30:00+01:00</published>
+    <updated>2025-06-18T10:22:54+02:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/brush-plot"/>
+    <title>Brush Plot</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p><em>"Brush Plot"</em> reimagines the paintbrush within a Cartesian system. Using the machine's binary precision, the painting reveals spontaneous gradients of color. Before applying the paint, I run the script once with a pen instead of a brush. This process allows me to strategically place the paint and also creates a satisfying visual foundation that guides the brush as it traces a deliberate yet fluid line.</p>
+<p>The robot painter is a 2-axis machine capable of covering dimensions of approximately 1300 x 2000 mm. At its end effector, a lightweight servo motor controls a brush, moving it up and down with consistent pressure. While the robot’s precise movements generate intricate patterns where colors seamlessly merge, the application of paint remains manual. This creates a collaborative process—a partnership between myself and the machine.</p>
+<p>The result is a harmonious blend of methodical robotic precision and the natural unpredictability of flowing acrylic paint. This interplay of control and spontaneity produces artworks that are both intricate and dynamic, reflecting the convergence of human creativity and technological innovation.<br><br><span data-mce-fragment="1">Project name_     Brush plot</span><br data-mce-fragment="1"><span data-mce-fragment="1">Date_             February 2024</span><br data-mce-fragment="1"><span data-mce-fragment="1">Location_  </span><b data-mce-fragment="1"><span data-mce-fragment="1"> </span>     <span data-mce-fragment="1"> </span></b><span data-mce-fragment="1">Haarlem</span></p>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/ceramic-house</id>
+    <published>2022-01-25T18:00:00+01:00</published>
+    <updated>2025-05-23T15:37:25+02:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/ceramic-house"/>
+    <title>Ceramic House</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p><span data-mce-fragment="1">The P.C. Hooftstraat in Amsterdam, renowned as the city’s premier fashion street, has seen a significant transformation in recent years, becoming a hub for architectural innovation as well. Among the notable additions to this transformation are The Looking Glass by UNStudio and the Cristal House by MVRDV, both of which have elevated the street's architectural profile.</span></p>
+<p> </p>
+<p><span data-mce-fragment="1">Project name_     Ceramic House<br>Project by_       Studio RAP Rotterdam<br>Partners_         Koninklijke Tichelaar Makkum<br>Scope_            Design + fabrication<br>Parametric tools_ Rhino Grasshopper and inhouse software<br>Fabrication_      In-house clayprinting<br>Date_             January 2022<br>Location_     <b>    </b>P.C. Hooftstraat Amsterdam</span></p>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/parametric-staircase</id>
+    <published>2021-01-20T17:30:00+01:00</published>
+    <updated>2025-02-20T12:14:41+01:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/parametric-staircase"/>
+    <title>Parametric staircase</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p>This bespoke timber staircase stands at the entrance of 3D-milling expert Doornekamp Woodspecials in Waddinxveen. Parametric tools proved ideal for designing its organic form. For this project, we developed a Grasshopper script to generate the steps and balusters, transforming their shapes from top to bottom. Rhino’s SubD functionalities enabled the creation of a polysurface tailored to this unique design. The staircase exemplifies the synergy between parametric design and digital fabrication. Spline modeling with SubD aligned perfectly with the capabilities of the 5-axis milling machine. Supported by a steel frame within its wooden envelope, the staircase maintains remarkable stiffness and remains vibration-free despite its slender profile.</p>
+<p> </p>
+<p><span>Project name       Parametric staircase<br>Project by         Studio RAP Rotterdam<br>Partners           Doornekamp Woodspecials<br>Scope              Design + 3D modeling<br>Parametric tools   Rhino Grasshopper and Rhino SubD <br>Fabrication        CNC milling with 5-axis milling machine<br>Date               January 2021<br>Location        <b>   </b>Waddinxveen The Netherlands</span></p>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/acoustic-canopy</id>
+    <published>2020-09-16T16:00:00+02:00</published>
+    <updated>2025-05-23T16:12:12+02:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/acoustic-canopy"/>
+    <title>Acoustic canopy</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<div data-mce-fragment="1">Acoustic cladding increases the comfort in dense cities with traffic. This 3d-shape was created with the same material as was used for Theater Zuidplein. With the use of folding, this aluminum composite material becomes a expressive texture. This project shows the potential of 2D-milling in three-dimensional expressive facades. This technique could be used in many more projects with different parameters and free-form patterns. The silver material has an impressive blue glow that emphasizes the gradient of the acoustic spikes.<br data-mce-fragment="1"><br data-mce-fragment="1">
+</div>
+<div data-mce-fragment="1" class="">Project name_     Acoustic canopy<br data-mce-fragment="1">Conducted at_     Studio RAP Rotterdam<br data-mce-fragment="1">Client_           Hart van Zuid<br data-mce-fragment="1">Partners_         Aldowa<br data-mce-fragment="1">Scope_            Engineering + fabrication<br data-mce-fragment="1">Parametric tools_ Grasshopper<br data-mce-fragment="1">Fabrication_      CNC milling/engraving + folding<br data-mce-fragment="1">Date_             september 2020<br data-mce-fragment="1">Location_   <b data-mce-fragment="1"><span data-mce-fragment="1"> </span>     </b>Zuidplein Rotterdam The Netherlands</div>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/concrete-printing</id>
+    <published>2020-04-16T17:30:00+02:00</published>
+    <updated>2025-05-23T16:17:11+02:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/concrete-printing"/>
+    <title>Concrete printing</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<div>
+<div class="">
+<p>3D concrete printing offers new spatial freedom, but it also comes with significant structural limitations. Fabricating a flat wall, for example, becomes a challenging task. To overcome these constraints, many 3D printing companies incorporate expressive topologies into their designs. Differential growth, a pattern observed in nature, can be simulated using physics engines like Grasshopper's Kangaroo. Small adjustments to a random variable result in the emergence of different patterns. This type of growth is visible in coral, where tension in a curve or surface gradually increases over time, driving the formation of intricate patterns.</p>
+<p> </p>
+<p> </p>
+<p>Project name_     Differential growth concrete print<br>Project by_       Studio RAP Rotterdam <br>Scope_            Design <br>Parametric tools_ Grasshopper + Kangaroo plugin<br>Fabrication_      Concrete printing Bruil Wageningen<br>Date_             april 2020<br>Location_        <strong> </strong>Betondorp Amsterdam The Netherlands</p>
+</div>
+</div>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/theater-zuidplein</id>
+    <published>2020-02-14T18:00:00+01:00</published>
+    <updated>2025-05-23T16:11:18+02:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/theater-zuidplein"/>
+    <title>Theater Zuidplein</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p><span data-mce-fragment="1">The interior of Theater Zuidplein represents a harmonious blend of advanced generative acoustic simulation and innovative robotic 2D-milling and folding techniques applied to sheet metal. The parametric design process begins by selecting a fixed unit governed by a specific set of rules. For this project, we developed a mesh of parametric triangles. Each triangle unit was informed and transformed through acoustic simulations to generate an optimal sound experience. These triangular units are not only structurally self-supporting but also engraved with detailed information to dictate their precise position, rotation, and folding angles.</span></p>
+<p> </p>
+<p> </p>
+<p><span data-mce-fragment="1">Project name_       Theater Zuidplein acoustic interior <br>Project by_         Studio RAP Rotterdam<br>Client_             Hart van Zuid<br>Partners_           Aldowa + Arup <br>Scope_              Design + engineering + fabrication <br>Parametric tools_   Grasshopper + Acoustic optimisation by Arup<br>Fabrication_        CNC milling/engraving + folding<br>Date_               February 2020<br>Location_<b>           </b>Zuidplein Rotterdam The Netherlands</span></p>]]>
+    </content>
+  </entry>
+  <entry>
+    <id>https://florianmarkus.com/blogs/work/delft-blue</id>
+    <published>2018-12-14T17:30:00+01:00</published>
+    <updated>2025-05-26T09:06:12+02:00</updated>
+    <link rel="alternate" type="text/html" href="https://florianmarkus.com/blogs/work/delft-blue"/>
+    <title>New Delft Blue</title>
+    <author>
+      <name>Florian Markus</name>
+    </author>
+    <content type="html">
+      <![CDATA[<p>While 3D printing with ceramics is becoming more accessible, its application on an architectural scale is still relatively new. Studio RAP's New Delft Blue project marked their first use of this innovative material. The 3D printing process presents exciting opportunities, but it also comes with notable constraints. Rapid printing times can limit the level of detail in corners, which led to the introduction of crossing print paths to achieve more defined shapes. During firing, the glaze liquefies and flows downward from the object. To accentuate the topology of the tiles, they were fired upside-down, allowing the glaze to flow into the valleys of the prints and highlight their intricate forms. The glaze is applied evenly, naturally collecting in the recesses. Additionally, the mounting system is 3D printed directly onto the backs of the tiles.</p>
+<p> </p>
+<p><span>Project name_     Delft Blue 3D ceramic printing <br>Project by_       Studio RAP Rotterdam<br>Scope_            Proof of concept <br>Parametric tools_ Grasshopper + Slicing tools <br>Fabrication_      KUKA 6-axis robot 3d-ceramic-printer<br>Date_             December 2018<br>Location_     <b>    </b>Studio RAP Rotterdam The Netherlands</span></p>]]>
+    </content>
+  </entry>
+</feed>
