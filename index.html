@@ -403,8 +403,9 @@ function tick(dt){
  else{headTo(paths[1].pts[n1-1],true);ribbons.forEach((r,j)=>r.geometry.setDrawRange(0,(paths[j].pts.length-1)*r.userData.per))}
  if(view3==='brush'){const w=new THREE.Vector3();B.getWorldPosition(w);orb.tgt.set(Hd.position.x,CT+2,G.position.z+zF);place()}
 }
+// The first rAF timestamp can precede this performance.now(); a negative dt drove T below 0 and phaseAt() returned u<0, so tick() indexed paths[..].pts[-1].
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(playing)tick(dt);rd.render(scene,cam);requestAnimationFrame(loop)}
+function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;if(playing)tick(dt);rd.render(scene,cam);requestAnimationFrame(loop)}
 
 function setSize(z){size=z;$('szS').setAttribute('aria-pressed',z==='s');$('szP').setAttribute('aria-pressed',z==='p');totals();lists();info();build();bindRows()}
 $('szS').onclick=()=>setSize('s');$('szP').onclick=()=>setSize('p');
